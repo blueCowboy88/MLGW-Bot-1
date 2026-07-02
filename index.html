@@ -49,8 +49,8 @@
     </div>
 
     <script>
-        // Swapped localhost out for your live Railway domain address
-        const BACKEND_URL = 'https://railway.app';
+        // Updated to use your live Render deployment
+        const BACKEND_URL = 'https://mlgw-backend.onrender.com';
         
         // Unique ID to keep track of this tab's chat session on the server
         const sessionId = Math.random().toString(36).substring(2, 15);
@@ -71,66 +71,4 @@
                 return;
             }
 
-            // Always format names to Standard Title Case
-            userFirstName = capitalizeName(rawFirstName);
-            const lastName = capitalizeName(rawLastName);
-
-            // Hide login, show chat interface
-            document.getElementById('setup-card').style.display = 'none';
-            document.getElementById('chat-interface').style.display = 'flex';
-            
-            appendMessage('Connecting to MLGW Virtual Assistant...', 'bot-msg');
-
-            try {
-                const response = await fetch(`${BACKEND_URL}/api/chat/start`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ firstName: userFirstName, lastName, sessionId })
-                });
-                const data = await response.json();
-                
-                // Clear the connecting text and add the real greeting
-                document.getElementById('chat-box').innerHTML = '';
-                appendMessage(data.reply, 'bot-msg');
-            } catch (err) {
-                appendMessage('Error establishing connection to backend.', 'bot-msg');
-            }
-        }
-
-        async function sendMessage() {
-            const inputEl = document.getElementById('user-input');
-            const message = inputEl.value.trim();
-            if (!message) return;
-
-            // Display user message instantly
-            appendMessage(message, 'user-msg');
-            inputEl.value = '';
-
-            try {
-                const response = await fetch(`${BACKEND_URL}/api/chat/message`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ sessionId, message })
-                });
-                const data = await response.json();
-                appendMessage(data.reply, 'bot-msg');
-            } catch (err) {
-                appendMessage('Error: Cloud services unavailable right now.', 'bot-msg');
-            }
-        }
-
-        function appendMessage(text, className) {
-            const chatBox = document.getElementById('chat-box');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `msg ${className}`;
-            msgDiv.innerText = text;
-            chatBox.appendChild(msgDiv);
-            chatBox.scrollTop = chatBox.scrollHeight; // Auto-scrolls to bottom
-        }
-
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
-    </script>
-</body>
-</html>
+            // Always format names to Standard Title
